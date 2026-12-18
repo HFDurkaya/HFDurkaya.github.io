@@ -1,15 +1,16 @@
 {% extends "base.html" %}
-{% from "_macros.html" import expertise_grid, block_head %}
+{% from "_macros.html" import page_head %}
 {% block main %}
-<section class="page-head wrap">
-  <h1 class="page-title">Work</h1>
-  <p class="page-lede">What I do by day.</p>
-</section>
-
+{{ page_head("Work", "What I do by day.") }}
 {% if expertise %}
-<section class="block wrap">
-  {{ block_head("01", "Expertise") }}
-  {{ expertise_grid(expertise) }}
+<section class="cells">
+  {% for x in expertise %}
+  <article class="cell">
+    <h2 class="cell-title">{{ x.title }}</h2>
+    <p class="cell-text">{{ x.text }}</p>
+    {% if x.get('tags') %}<p class="cell-tags">{{ x.tags|join(" / ") }}</p>{% endif %}
+  </article>
+  {% endfor %}
 </section>
 {% endif %}
 {% endblock %}

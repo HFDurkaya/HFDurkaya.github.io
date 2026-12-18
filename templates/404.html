@@ -1,9 +1,8 @@
 {% extends "base.html" %}
+{% from "_macros.html" import page_head %}
 {% block main %}
-<section class="page-head wrap">
-  <p class="page-meta">Error</p>
-  <h1 class="page-title">404</h1>
-  <p class="page-lede">Wrong floor. Nothing lives here.</p>
-  <p><a class="btn" href="/">Back to the entrance →</a></p>
+{{ page_head("Not found", "The page you were looking for isn't here.") }}
+<section class="sect">
+  <div class="sect-body"><p><a class="cta" href="/">Back to the entrance</a></p></div>
 </section>
 {% endblock %}

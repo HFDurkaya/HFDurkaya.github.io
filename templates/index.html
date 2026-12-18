@@ -1,46 +1,26 @@
 {% extends "base.html" %}
-{% from "_macros.html" import post_rows, block_head %}
-{% set lit = [9, 26, 31, 44, 53, 70, 87, 101, 112] %}
-{% set flicker = [44, 87] %}
+{% from "_macros.html" import ledger %}
 {% block main %}
-<section class="hero wrap">
-  <h1 class="hero-title{% if site.title|length <= 5 %} hero-title-short{% endif %}">{% for word in site.title.split() %}<span>{{ word }}</span> {% endfor %}</h1>
-  <div class="hero-side">
-    <p class="hero-meta">Writing on life</p>
+<section class="hero concrete">
+  <h1 class="hero-title">{{ site.title }}</h1>
+  <div class="hero-slab">
     <p class="hero-lede">{{ site.tagline }}</p>
-    <a class="btn" href="/writing/">Read →</a>
+    <a class="cta" href="/writing/">Read the writing</a>
   </div>
 </section>
 
-<section class="wrap" aria-hidden="true">
-  <div class="building">
-    <div class="parapet"></div>
-    <div class="floors">
-      {% for i in range(120) %}<span class="win{% if i in lit %} lit{% endif %}{% if i in flicker %} flicker{% endif %}"></span>{% endfor %}
-    </div>
-    <div class="ground">
-      <span class="entrance"></span>
-      <span class="entrance"></span>
-      <span class="entrance"></span>
-      <span class="plate">№&nbsp;{{ total|pad }}</span>
-    </div>
+<section class="sect">
+  <h2 class="sect-label">Writing</h2>
+  <div class="sect-body">
+    {% if posts %}{{ ledger(posts) }}{% else %}<p class="empty">Nothing here yet.</p>{% endif %}
+    {% if posts %}<p class="more"><a class="line-link" href="/writing/">All writing</a></p>{% endif %}
   </div>
 </section>
 
-<section class="block wrap">
-  {{ block_head("01", "Latest", "/writing/", "All writing") }}
-  {% if posts %}
-    {{ post_rows(posts, total) }}
-  {% else %}
-    <p class="empty">Nothing here yet.</p>
-  {% endif %}
-</section>
-
-<section class="block wrap">
-  {{ block_head("02", "Note") }}
-  <div class="note">
-    <p class="note-text">{{ site.intro }}</p>
-    <a class="btn" href="/about/">About →</a>
+<section class="statement">
+  <div class="statement-inner">
+    <p class="statement-text">{{ site.intro }}</p>
+    <a class="line-link" href="/about/">About</a>
   </div>
 </section>
 {% endblock %}

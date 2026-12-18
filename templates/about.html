@@ -1,14 +1,9 @@
 {% extends "base.html" %}
+{% from "_macros.html" import page_head %}
 {% block main %}
-<section class="page-head wrap">
-  <h1 class="page-title">About</h1>
-</section>
-
-<section class="wrap about-grid">
-  <div class="prose about-prose">
-{{ about_html|safe }}
-  </div>
-  <aside class="facts" aria-label="Details">
+{{ page_head("About") }}
+<section class="sect">
+  <aside class="sect-label meta" aria-label="Contact">
     <dl>
       <div><dt>Writes</dt><dd>Scenes from life</dd></div>
       {% for c in contacts %}
@@ -16,5 +11,8 @@
       {% endfor %}
     </dl>
   </aside>
+  <div class="sect-body prose">
+{{ about_html|safe }}
+  </div>
 </section>
 {% endblock %}
