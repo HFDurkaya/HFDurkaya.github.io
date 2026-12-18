@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_macros.html" import expertise_grid, block_head %}
+{% block main %}
+<section class="page-head wrap">
+  <h1 class="page-title">Work</h1>
+  <p class="page-lede">What I do by day.</p>
+</section>
+
+{% if expertise %}
+<section class="block wrap">
+  {{ block_head("01", "Expertise") }}
+  {{ expertise_grid(expertise) }}
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import post_rows %}
+{% block main %}
+<section class="page-head wrap">
+  <p class="page-meta">{{ total }} piece{{ '' if total == 1 else 's' }}</p>
+  <h1 class="page-title">Writing</h1>
+</section>
+
+<section class="wrap archive">
+  {% if not years %}
+    <p class="empty">Nothing here yet.</p>
+  {% endif %}
+  {% set ns = namespace(offset=0) %}
+  {% for y, posts in years %}
+  <div class="year-group">
+    <div class="year-label">{{ y }}</div>
+    {{ post_rows(posts, total, ns.offset) }}
+  </div>
+  {% set ns.offset = ns.offset + posts|length %}
+  {% endfor %}
+</section>
+{% endblock %}

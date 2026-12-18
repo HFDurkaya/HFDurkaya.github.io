@@ -1,0 +1,20 @@
+# Site-wide settings. Edit freely; the site rebuilds on every push.
+title: HFD
+tagline: >-
+  Scenes from an ordinary life, staged in words: small dramas,
+  long silences, and the occasional standing ovation.
+description: >-
+  Writing about life: scenes, monologues and intermissions.
+intro: >-
+  Someone writing down the scenes that ordinary days keep staging,
+  before the lights go out on them.
+url: https://hfdurkaya.github.io
+
+# Contact links. Leave a value empty ("") to hide it.
+links:
+  github: HFDurkaya
+  x: hfdoktos
+  email: ""   # personal address shown on the site
+
+# Colour theme for any code blocks (any Pygments style).
+code_style: gruvbox-dark

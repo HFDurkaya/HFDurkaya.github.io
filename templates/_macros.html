@@ -1,0 +1,39 @@
+{% macro post_rows(posts, total, offset=0) %}
+<ol class="post-list">
+  {% for p in posts %}
+  <li>
+    <a class="post-row" href="{{ p.url }}">
+      <span class="post-num">{{ (total - offset - loop.index0)|pad(2) }}</span>
+      <span class="post-main">
+        <span class="post-title">{{ p.title }}</span>
+        <span class="post-summary">{{ p.summary }}</span>
+      </span>
+      <span class="post-meta"><time datetime="{{ p.date.isoformat() }}">{{ p.date|date("%d.%m.%Y") }}</time></span>
+    </a>
+  </li>
+  {% endfor %}
+</ol>
+{% endmacro %}
+
+{% macro expertise_grid(items) %}
+<div class="panel-grid">
+  {% for x in items %}
+  <article class="panel">
+    <div class="panel-num">{{ loop.index|pad }}</div>
+    <h3>{{ x.title }}</h3>
+    <p>{{ x.text }}</p>
+    {% if x.get('tags') %}
+    <ul class="tags">{% for t in x.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro block_head(num, title, more_url=None, more_label=None) %}
+<header class="block-head">
+  <span class="block-num">{{ num }}</span>
+  <h2>{{ title }}</h2>
+  {% if more_url %}<a class="block-more" href="{{ more_url }}">{{ more_label }} →</a>{% endif %}
+</header>
+{% endmacro %}

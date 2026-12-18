@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.title }}</title>
+  <subtitle>{{ site.description }}</subtitle>
+  <link href="{{ site.url }}/feed.xml" rel="self"/>
+  <link href="{{ site.url }}/"/>
+  <id>{{ site.url }}/</id>
+  <updated>{{ updated.isoformat() }}T00:00:00Z</updated>
+  <author><name>{{ site.title }}</name></author>
+  {% for p in posts %}
+  <entry>
+    <title>{{ p.title }}</title>
+    <link href="{{ site.url }}{{ p.url }}"/>
+    <id>{{ site.url }}{{ p.url }}</id>
+    <updated>{{ p.date.isoformat() }}T00:00:00Z</updated>
+    <summary>{{ p.summary }}</summary>
+    <content type="html">{{ p.html }}</content>
+    {% for t in p.tags %}<category term="{{ t }}"/>{% endfor %}
+  </entry>
+  {% endfor %}
+</feed>

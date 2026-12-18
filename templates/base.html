@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% set full_title = (page_title ~ " · " ~ site.title) if page_title else site.title %}
+  {% set desc = page_description or site.description %}
+  <title>{{ full_title }}</title>
+  <meta name="description" content="{{ desc }}">
+  <link rel="canonical" href="{{ site.url }}{{ canonical }}">
+  <meta property="og:type" content="{{ 'article' if post is defined else 'website' }}">
+  <meta property="og:title" content="{{ page_title or site.title }}">
+  <meta property="og:description" content="{{ desc }}">
+  <meta property="og:url" content="{{ site.url }}{{ canonical }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#d4d2cc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191918" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="/static/css/style.css?v={{ build_id }}">
+  <link rel="stylesheet" href="/static/css/code.css?v={{ build_id }}">
+</head>
+<body class="kind-{{ kind or 'page' }}">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="/" aria-label="{{ site.title }}: home">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="1" y="1" width="22" height="22" class="bm-wall"/>
+          {% for r in range(3) %}{% for c in range(3) %}<rect x="{{ 4 + c * 6 }}" y="{{ 4 + r * 6 }}" width="4" height="4" class="bm-win{% if r == 1 and c == 2 %} lit{% endif %}"/>{% endfor %}{% endfor %}
+        </svg>
+        <span class="brand-text">{{ site.title }}</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        {% for item in nav %}
+        <a href="{{ item.url }}"{% if item.key == kind %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+{% block main %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-title">{{ site.title }}</div>
+      <ul class="footer-links">
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/work/">Work</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        {% for c in contacts %}
+        <li><a href="{{ c.url }}"{% if not c.url.startswith('mailto:') %} rel="me noopener"{% endif %}>{{ c.label }} {{ c.handle }}</a></li>
+        {% endfor %}
+      </ul>
+      <p class="footer-note">&copy; {{ year }} {{ site.title }}. No trackers, no cookies.</p>
+    </div>
+  </footer>
+</body>
+</html>

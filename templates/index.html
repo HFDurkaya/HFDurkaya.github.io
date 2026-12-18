@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% from "_macros.html" import post_rows, block_head %}
+{% set lit = [9, 26, 31, 44, 53, 70, 87, 101, 112] %}
+{% set flicker = [44, 87] %}
+{% block main %}
+<section class="hero wrap">
+  <h1 class="hero-title{% if site.title|length <= 5 %} hero-title-short{% endif %}">{% for word in site.title.split() %}<span>{{ word }}</span> {% endfor %}</h1>
+  <div class="hero-side">
+    <p class="hero-meta">Writing on life</p>
+    <p class="hero-lede">{{ site.tagline }}</p>
+    <a class="btn" href="/writing/">Read →</a>
+  </div>
+</section>
+
+<section class="wrap" aria-hidden="true">
+  <div class="building">
+    <div class="parapet"></div>
+    <div class="floors">
+      {% for i in range(120) %}<span class="win{% if i in lit %} lit{% endif %}{% if i in flicker %} flicker{% endif %}"></span>{% endfor %}
+    </div>
+    <div class="ground">
+      <span class="entrance"></span>
+      <span class="entrance"></span>
+      <span class="entrance"></span>
+      <span class="plate">№&nbsp;{{ total|pad }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="block wrap">
+  {{ block_head("01", "Latest", "/writing/", "All writing") }}
+  {% if posts %}
+    {{ post_rows(posts, total) }}
+  {% else %}
+    <p class="empty">Nothing here yet.</p>
+  {% endif %}
+</section>
+
+<section class="block wrap">
+  {{ block_head("02", "Note") }}
+  <div class="note">
+    <p class="note-text">{{ site.intro }}</p>
+    <a class="btn" href="/about/">About →</a>
+  </div>
+</section>
+{% endblock %}

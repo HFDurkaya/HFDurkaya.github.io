@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block main %}
+<article class="post">
+  <header class="post-head wrap">
+    <a class="back" href="/writing/">← Writing</a>
+    <h1 class="post-heading">{{ post.title }}</h1>
+    <p class="post-info">
+      <span>№ {{ number|pad }}</span>
+      <time datetime="{{ post.date.isoformat() }}">{{ post.date|date("%d.%m.%Y") }}</time>
+      <span>{{ post.minutes }} min</span>
+      {% for t in post.tags %}<span>#{{ t }}</span>{% endfor %}
+    </p>
+  </header>
+
+  <div class="prose wrap">
+{{ post.html|safe }}
+  </div>
+
+  <footer class="post-foot wrap">
+    <nav class="post-nav" aria-label="More writing">
+      {% if older %}
+      <a class="post-nav-link" href="{{ older.url }}"><span class="label">← Older</span><span class="t">{{ older.title }}</span></a>
+      {% else %}<span></span>{% endif %}
+      {% if newer %}
+      <a class="post-nav-link next" href="{{ newer.url }}"><span class="label">Newer →</span><span class="t">{{ newer.title }}</span></a>
+      {% endif %}
+    </nav>
+  </footer>
+</article>
+{% endblock %}

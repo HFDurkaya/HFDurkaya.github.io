@@ -1,0 +1,25 @@
+# Expertise, in plain words.
+# Shown on the Work page. No company or employer names.
+- title: Machines that think
+  text: >-
+    By day I work with artificial intelligence: teaching machines to read,
+    write and answer, and finding out exactly where they fail.
+  tags: [AI, Language models]
+
+- title: Reading the data
+  text: >-
+    Finding the pattern hiding in a pile of numbers, and knowing when
+    there isn't one.
+  tags: [Machine learning, Data]
+
+- title: Big machines, long nights
+  text: >-
+    Running work on enormous computers that hum all night while you wait
+    for the morning's verdict.
+  tags: [Supercomputers, Patience]
+
+- title: Making things last
+  text: >-
+    The quiet craft of building something that still works the day after
+    the applause.
+  tags: [Engineering]

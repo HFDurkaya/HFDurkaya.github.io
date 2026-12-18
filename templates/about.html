@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="page-head wrap">
+  <h1 class="page-title">About</h1>
+</section>
+
+<section class="wrap about-grid">
+  <div class="prose about-prose">
+{{ about_html|safe }}
+  </div>
+  <aside class="facts" aria-label="Details">
+    <dl>
+      <div><dt>Writes</dt><dd>Scenes from life</dd></div>
+      {% for c in contacts %}
+      <div><dt>{{ c.label }}</dt><dd><a href="{{ c.url }}"{% if not c.url.startswith('mailto:') %} rel="me noopener"{% endif %}>{{ c.handle }}</a></dd></div>
+      {% endfor %}
+    </dl>
+  </aside>
+</section>
+{% endblock %}
