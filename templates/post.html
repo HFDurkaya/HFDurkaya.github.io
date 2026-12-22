@@ -1,27 +1,24 @@
 {% extends "base.html" %}
 {% block main %}
 <article class="post">
-  <header class="phead post-head">
-    <a class="line-link back" href="/writing/">Writing</a>
-    <h1 class="phead-title post-title">{{ post.title }}</h1>
+  <header class="phead grid">
+    <h1 class="phead-title">{{ post.title }}</h1>
+    <p class="label meta">
+      <time datetime="{{ post.date.isoformat() }}">{{ post.date.day }} {{ post.date|date("%B %Y") }}</time>
+      <span>{{ post.minutes }} min read</span>
+      {% if post.tags %}<span>{{ post.tags|join(", ") }}</span>{% endif %}
+    </p>
   </header>
-  <div class="sect">
-    <aside class="sect-label meta">
-      <dl>
-        <div><dt>Date</dt><dd><time datetime="{{ post.date.isoformat() }}">{{ post.date.day }} {{ post.date|date("%B %Y") }}</time></dd></div>
-        <div><dt>Length</dt><dd>{{ post.minutes }} min read</dd></div>
-        {% if post.tags %}<div><dt>Filed</dt><dd>{{ post.tags|join(", ") }}</dd></div>{% endif %}
-      </dl>
-    </aside>
-    <div class="sect-body prose">
+  <div class="rows grid">
+    <div class="prose">
 {{ post.html|safe }}
     </div>
   </div>
-  {% if older or newer %}
-  <nav class="pager" aria-label="More writing">
-    {% if older %}<a class="pager-cell" href="{{ older.url }}"><span class="pager-label">Earlier</span><span class="pager-title">{{ older.title }}</span></a>{% else %}<span class="pager-cell is-empty"></span>{% endif %}
-    {% if newer %}<a class="pager-cell is-next" href="{{ newer.url }}"><span class="pager-label">Later</span><span class="pager-title">{{ newer.title }}</span></a>{% else %}<span class="pager-cell is-empty"></span>{% endif %}
-  </nav>
-  {% endif %}
 </article>
+{% if older or newer %}
+<nav class="pager grid" aria-label="More writing">
+  {% if older %}<a href="{{ older.url }}"><span class="label">Earlier</span><span class="entry-title">{{ older.title }}</span></a>{% endif %}
+  {% if newer %}<a class="is-next" href="{{ newer.url }}"><span class="label">Later</span><span class="entry-title">{{ newer.title }}</span></a>{% endif %}
+</nav>
+{% endif %}
 {% endblock %}

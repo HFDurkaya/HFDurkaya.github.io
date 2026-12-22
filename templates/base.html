@@ -14,13 +14,39 @@
   <meta property="og:url" content="{{ site.url }}{{ canonical }}">
   <meta name="twitter:card" content="summary">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#e6d6bb" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e0a07" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#d09a5c">
+  <script>
+    // The light follows the reader's own clock, unless they pick one in the footer.
+    // Readers who prefer dark get night.
+    (function () {
+      var bar = { dawn: "#b89b9b", noon: "#d09a5c", dusk: "#5a1d0e", night: "#2b1a12" };
+      var dark = matchMedia("(prefers-color-scheme: dark)");
+      function saved() { try { return localStorage.getItem("light"); } catch (e) { return null; } }
+      function byHour() {
+        var h = new Date().getHours();
+        return dark.matches || h < 5 || h >= 21 ? "night" : h < 9 ? "dawn" : h < 17 ? "noon" : "dusk";
+      }
+      window.setLight = function (pick) {
+        if (pick) { try { pick === "hour" ? localStorage.removeItem("light") : localStorage.setItem("light", pick); } catch (e) {} }
+        var choice = pick || saved();
+        if (!bar[choice]) choice = "hour";
+        var now = choice === "hour" ? byHour() : choice;
+        document.documentElement.dataset.light = now;
+        document.querySelector('meta[name="theme-color"]').content = bar[now];
+        document.querySelectorAll("[data-pick]").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.dataset.pick === choice));
+        });
+      };
+      setLight();
+      dark.addEventListener("change", function () { setLight(); });
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) setLight(); });
+    })();
+  </script>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="/feed.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend+Exa:wght@200;300;400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,100..600&family=Encode+Sans+Expanded:wght@100&family=Spectral:ital,wght@0,200;0,300;0,400;0,600;1,300;1,400&display=swap">
   <link rel="stylesheet" href="/static/css/style.css?v={{ build_id }}">
   <link rel="stylesheet" href="/static/css/code.css?v={{ build_id }}">
 </head>
@@ -28,7 +54,10 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="masthead">
-    <a class="brand" href="/" aria-label="{{ site.title }}, home">{{ site.title }}</a>
+    <a class="letters" href="/" aria-label="{{ site.title }}, home" style="--n: {{ site.title|length }}">
+      {% for l in site.title %}<span aria-hidden="true" style="view-transition-name: letter-{{ loop.index }}">{{ l }}</span>{% endfor %}
+
+    </a>
     <nav class="nav" aria-label="Main">
       {% for item in nav %}
       <a href="{{ item.url }}"{% if item.key == kind %} aria-current="page"{% endif %}>{{ item.label }}</a>
@@ -41,21 +70,28 @@
   </main>
 
   <footer class="foot">
-    <div class="foot-row">
-      <nav class="foot-nav" aria-label="Footer">
-        <a href="/writing/">Writing</a>
-        <a href="/work/">Work</a>
-        <a href="/about/">About</a>
-        <a href="/feed.xml">RSS</a>
-      </nav>
-      <nav class="foot-nav" aria-label="Elsewhere">
-        {% for c in contacts %}
-        <a href="{{ c.url }}"{% if not c.url.startswith('mailto:') %} rel="me noopener"{% endif %}>{{ c.label }}</a>
-        {% endfor %}
-      </nav>
-      <p class="foot-note">&copy; {{ year }}</p>
+    <span>&copy; {{ year }} {{ site.title }}</span>
+    <nav aria-label="Elsewhere">
+      {% for c in contacts %}
+      <a href="{{ c.url }}"{% if not c.url.startswith('mailto:') %} rel="me noopener"{% endif %}>{{ c.label }}</a>
+      {% endfor %}
+      <a href="/feed.xml">RSS</a>
+    </nav>
+    <div class="light" role="group" aria-label="Light" hidden>
+      <button type="button" data-pick="hour">By the hour</button>
+      <button type="button" data-pick="dawn">Dawn</button>
+      <button type="button" data-pick="noon">Noon</button>
+      <button type="button" data-pick="dusk">Dusk</button>
+      <button type="button" data-pick="night">Night</button>
     </div>
-    <div class="foot-mark" aria-hidden="true">{{ site.title }}</div>
   </footer>
+  <script>
+    (function () {
+      var group = document.querySelector(".light");
+      group.hidden = false;
+      group.addEventListener("click", function (e) { if (e.target.dataset.pick) setLight(e.target.dataset.pick); });
+      setLight();
+    })();
+  </script>
 </body>
 </html>

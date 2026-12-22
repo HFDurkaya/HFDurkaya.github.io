@@ -1,28 +1,32 @@
 {% extends "base.html" %}
 {% from "_macros.html" import ledger %}
 {% block main %}
-<section class="hero">
-  <div class="hero-sky">
-    <h1 class="hero-title">{{ site.title }}</h1>
+<h1 class="sr">{{ site.title }}</h1>
+{% if posts %}
+{% set p = posts[0] %}
+<article class="latest grid">
+  <p class="label">Newest<br><time datetime="{{ p.date.isoformat() }}">{{ p.date.day }} {{ p.date|date("%B %Y") }}</time></p>
+  <div class="latest-body">
+    <h2 class="latest-title"><a href="{{ p.url }}">{{ p.title }}</a></h2>
+    <p class="latest-sum">{{ p.summary }}</p>
+    <a class="go" href="{{ p.url }}" aria-label="Read {{ p.title }}">Read it</a>
   </div>
-  <div class="hero-sand">
-    <p class="hero-lede">{{ site.tagline }}</p>
-    <a class="line-link" href="/writing/">Read the writing</a>
+</article>
+{% endif %}
+{% if posts|length > 1 %}
+<section class="earlier grid">
+  <h2 class="label">Earlier</h2>
+  <div>
+    {{ ledger(posts[1:]) }}
+    {% if total > posts|length %}<a class="go" href="/writing/">All {{ total }} pieces</a>{% endif %}
   </div>
 </section>
+{% endif %}
 
-<section class="sect">
-  <h2 class="sect-label">Writing</h2>
-  <div class="sect-body">
-    {% if posts %}{{ ledger(posts) }}{% else %}<p class="empty">Nothing here yet.</p>{% endif %}
-    {% if posts %}<p class="more"><a class="line-link" href="/writing/">All writing</a></p>{% endif %}
-  </div>
-</section>
-
-<section class="statement">
-  <div class="statement-inner">
-    <p class="statement-text">{{ site.intro }}</p>
-    <a class="line-link" href="/about/">About</a>
+<section class="intro grid">
+  <div class="intro-body">
+    <p>{{ site.tagline }}</p>
+    <a class="go" href="/about/">About</a>
   </div>
 </section>
 {% endblock %}

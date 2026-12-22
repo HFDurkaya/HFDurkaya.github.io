@@ -3,12 +3,9 @@
   {% for p in posts %}
   <li>
     <a class="entry" href="{{ p.url }}">
-      <time class="entry-date" datetime="{{ p.date.isoformat() }}">{{ p.date.day }} {{ p.date|date("%b %Y") }}</time>
-      <span class="entry-main">
-        <span class="entry-title">{{ p.title }}</span>
-        <span class="entry-sum">{{ p.summary }}</span>
-      </span>
-      <span class="entry-len">{{ p.minutes }} min</span>
+      <span class="entry-title">{{ p.title }}</span>
+      <time class="label" datetime="{{ p.date.isoformat() }}">{{ p.date.day }} {{ p.date|date("%b %Y") }}</time>
+      <span class="entry-sum">{{ p.summary }}</span>
     </a>
   </li>
   {% endfor %}
@@ -16,7 +13,7 @@
 {% endmacro %}
 
 {% macro page_head(title, lede="") %}
-<header class="phead">
+<header class="phead grid">
   <h1 class="phead-title">{{ title }}</h1>
   {% if lede %}<p class="phead-lede">{{ lede }}</p>{% endif %}
 </header>

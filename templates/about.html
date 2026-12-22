@@ -2,16 +2,13 @@
 {% from "_macros.html" import page_head %}
 {% block main %}
 {{ page_head("About") }}
-<section class="sect">
-  <aside class="sect-label meta" aria-label="Contact">
-    <dl>
-      <div><dt>Writes</dt><dd>Scenes from life</dd></div>
-      {% for c in contacts %}
-      <div><dt>{{ c.label }}</dt><dd><a href="{{ c.url }}"{% if not c.url.startswith('mailto:') %} rel="me noopener"{% endif %}>{{ c.handle }}</a></dd></div>
-      {% endfor %}
-    </dl>
-  </aside>
-  <div class="sect-body prose">
+<section class="rows grid">
+  <dl class="contact label" aria-label="Contact">
+    {% for c in contacts %}
+    <div><dt>{{ c.label }}</dt><dd><a href="{{ c.url }}"{% if not c.url.startswith('mailto:') %} rel="me noopener"{% endif %}>{{ c.handle }}</a></dd></div>
+    {% endfor %}
+  </dl>
+  <div class="prose">
 {{ about_html|safe }}
   </div>
 </section>

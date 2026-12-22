@@ -2,11 +2,11 @@
 {% from "_macros.html" import ledger, page_head %}
 {% block main %}
 {{ page_head("Writing", "Scenes, monologues and intermissions, newest first.") }}
-{% if not years %}<section class="sect"><div class="sect-body"><p class="empty">Nothing here yet.</p></div></section>{% endif %}
+{% if not years %}<section class="rows grid"><p class="rows-body">Nothing here yet.</p></section>{% endif %}
 {% for y, posts in years %}
-<section class="sect">
-  <h2 class="sect-label sect-year">{{ y }}</h2>
-  <div class="sect-body">{{ ledger(posts) }}</div>
+<section class="rows grid">
+  <h2 class="year">{{ y }}</h2>
+  <div class="rows-body">{{ ledger(posts) }}</div>
 </section>
 {% endfor %}
 {% endblock %}
